@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyberlabs | Design. Development. Growth.</title>
+    <meta name="description" content="Cyberlabs is a premium digital products agency specializing in AI applications, social automation, and high-conversion e-commerce.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- CDNs -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/lenis@1.1.20/dist/lenis.css">
+
+    <style>
+        :root {
+            --bg: #0a0a0a;
+            --accent: #7b61ff;
+            --accent-glow: rgba(123, 97, 255, 0.3);
+            --text-main: #ffffff;
+            --text-dim: #a0a0a0;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --card-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #fff 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .glass-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .glass-card:hover {
+            border-color: var(--accent);
+            background: rgba(123, 97, 255, 0.05);
+            transform: translateY(-10px);
+        }
+
+        .glow-button {
+            background: var(--accent);
+            box-shadow: 0 0 20px var(--accent-glow);
+            transition: all 0.3s ease;
+        }
+
+        .glow-button:hover {
+            box-shadow: 0 0 40px var(--accent-glow);
+            transform: scale(1.05);
+        }
+
+        .nav-link {
+            position: relative;
+            color: var(--text-dim);
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--text-main);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--card-border);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent);
+        }
+
+
+
+        .noise {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://grainy-gradients.vercel.app/noise.svg');
+            opacity: 0.05;
+            pointer-events: none;
+            z-index: 9999;
+        }
+    </style>
+</head>
+<body class="selection:bg-[#7b61ff] selection:text-white">
+    <div class="noise"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-[100] px-6 py-8 flex justify-between items-center mix-blend-difference">
+        <div class="flex items-center gap-2">
+            <img src="logo.jpg" alt="Cyberlabs Logo" class="h-8 w-8 rounded-lg">
+            <span class="text-xl font-bold tracking-tighter uppercase">Cyberlabs</span>
+        </div>
+        <div class="hidden md:flex gap-8 text-sm font-medium">
+            <a href="#evolution" class="nav-link">Evolution</a>
+            <a href="#services" class="nav-link">Services</a>
+            <a href="#portfolio" class="nav-link">Work</a>
+            <a href="#operations" class="nav-link">HQ</a>
+            <a href="#methodology" class="nav-link">Method</a>
+            <a href="#team" class="nav-link">Founders</a>
+            <a href="#contact" class="nav-link">Contact</a>
+        </div>
+        <a href="mailto:founder@cyberlabs.systems" class="hidden md:block text-sm font-bold border border-white/20 px-6 py-2 rounded-full hover:bg-white hover:text-black transition-all">
+            Let's Talk
+        </a>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex flex-col items-center justify-center text-center px-6 pt-20">
+        <div class="absolute inset-0 z-0 pointer-events-none">
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-accent/10 rounded-full blur-[120px]"></div>
+        </div>
+        
+        <div class="relative z-10 reveal-hero">
+            <div class="flex items-center justify-center gap-4 mb-8">
+                <img src="logo.jpg" alt="Cyberlabs" class="h-16 w-16 rounded-2xl border border-white/10 shadow-2xl">
+                <div class="text-left">
+                    <div class="text-accent font-bold tracking-[0.3em] uppercase text-xs mb-1">Genesis: Cyberpunk</div>
+                    <div class="text-white/40 font-mono text-[10px]">Neural Transition 04/26 COMPLETE</div>
+                </div>
+            </div>
+            <h1 class="text-7xl md:text-9xl font-bold tracking-tighter mb-8 leading-[0.9]">
+                Design.<br>
+                Development.<br>
+                <span class="gradient-text">Growth.</span>
+            </h1>
+            <p class="text-lg md:text-xl text-dim max-w-2xl mx-auto mb-10 text-white/60">
+                Born as the <strong>Cyberpunk Collective</strong>, we evolved into <strong>Cyberlabs</strong> to bring hackathon-winning engineering to global products.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#portfolio" class="glow-button px-10 py-4 rounded-full font-bold text-lg">View Our Work</a>
+                <a href="#services" class="px-10 py-4 rounded-full font-bold text-lg border border-white/10 hover:bg-white/5 transition-all">Our Specialities</a>
+            </div>
+        </div>
+
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce opacity-40">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+        </div>
+    </section>
+
+
+
+    <!-- Stats Section -->
+    <section class="py-24 px-6 border-y border-white/5 bg-white/[0.01]">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12">
+            <div class="text-center reveal">
+                <div class="text-5xl font-bold mb-2">₹<span id="revenue-counter">0</span></div>
+                <p class="text-dim text-sm uppercase tracking-widest font-semibold">Revenue</p>
+            </div>
+            <div class="text-center reveal">
+                <div class="text-5xl font-bold mb-2"><span id="commit-counter">0</span>+</div>
+                <p class="text-dim text-sm uppercase tracking-widest font-semibold">Neural Commits</p>
+            </div>
+            <div class="text-center reveal">
+                <div class="text-5xl font-bold mb-2">₹<span id="goal-counter">0</span></div>
+                <p class="text-dim text-sm uppercase tracking-widest font-semibold">Year Goal</p>
+            </div>
+            <div class="text-center reveal">
+                <div class="text-5xl font-bold mb-2">04/26</div>
+                <p class="text-dim text-sm uppercase tracking-widest font-semibold">Cyberlabs Launch</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- The Evolution Section -->
+    <section id="evolution" class="py-32 px-6 border-b border-white/5">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+                <div class="reveal">
+                    <div class="text-accent font-bold text-sm uppercase tracking-widest mb-4">The Nexus of Evolution</div>
+                    <h2 class="text-5xl md:text-7xl font-bold mb-8 tracking-tighter">Collective to Agency.</h2>
+                    <p class="text-xl text-white/70 mb-6 leading-relaxed">
+                        Cyberlabs didn't start in a boardroom. It was forged in the <strong>"Hall of Technical Battles"</strong> as the <em>Cyberpunk Collective</em>. 
+                    </p>
+                    <div class="space-y-6">
+                        <div class="flex gap-4">
+                            <div class="w-1 h-auto bg-accent/30 rounded-full"></div>
+                            <p class="text-dim"><strong>March 2026:</strong> Genesis during the India Innovates Hackathon. The core team converged to solve civic infrastructure gaps with the PRAJA protocol.</p>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="w-1 h-auto bg-accent/30 rounded-full"></div>
+                            <p class="text-dim"><strong>The Edge Migration:</strong> A critical pivot where we evacuated our legacy Python monolith on Render/Vercel and rebuilt everything into 8 distributed Supabase Edge Functions.</p>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="w-1 h-auto bg-accent/30 rounded-full"></div>
+                            <p class="text-dim"><strong>Linguistic Sovereignty:</strong> Integrating Bhashini ASR to ensure every citizen, regardless of language (Tamil, Hindi, Malayalam), has a voice in governance.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-card p-10 reveal border-accent/20">
+                    <h3 class="text-2xl font-bold mb-6">Our Core Manifest</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-4">
+                            <div class="mt-1 w-2 h-2 rounded-full bg-accent"></div>
+                            <span>We value sub-millisecond cold starts over legacy stability.</span>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <div class="mt-1 w-2 h-2 rounded-full bg-accent"></div>
+                            <span>We prioritize zero-budget scalability for social impact.</span>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <div class="mt-1 w-2 h-2 rounded-full bg-accent"></div>
+                            <span>We switch neural models (Llama 3.3 / Gemini 2.0) based on real-time latency needs.</span>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <div class="mt-1 w-2 h-2 rounded-full bg-accent"></div>
+                            <span>We believe in "Inherent Social Impact" through high-performance code.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-32 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-20 gap-6">
+                <div>
+                    <h2 class="text-4xl md:text-6xl font-bold mb-4">Core Specialities</h2>
+                    <p class="text-dim text-lg">Solving business problems with code and creativity.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="glass-card p-10 reveal">
+                    <div class="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">AI Applications</h3>
+                    <p class="text-dim leading-relaxed">Leveraging the power of LLMs to build smart agents and internal tools that streamline operations.</p>
+                </div>
+                <div class="glass-card p-10 reveal">
+                    <div class="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Social Automation</h3>
+                    <p class="text-dim leading-relaxed">Intelligent message automations for WhatsApp & Instagram to handle customer queries 24/7.</p>
+                </div>
+                <div class="glass-card p-10 reveal">
+                    <div class="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Modern Commerce</h3>
+                    <p class="text-dim leading-relaxed">High-performance e-commerce experiences optimized for speed, conversion, and visual storytelling.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="py-32 px-6 bg-white/[0.01]">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-4xl md:text-6xl font-bold mb-20 text-center">Recent Client Work</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-16">
+                <!-- Chak Clothings -->
+                <a href="https://chak-clothings.vercel.app/products" target="_blank" class="group cursor-pointer reveal">
+                    <div class="relative aspect-video rounded-3xl overflow-hidden mb-8 glass-card border-none bg-cover bg-center" style="background-image: url('chak_clothings.png')">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+                        <div class="absolute inset-0 flex items-center justify-center bg-accent/20 opacity-0 group-hover:opacity-100 transition-all duration-500 backdrop-blur-sm">
+                            <span class="text-white font-bold border-2 border-white px-8 py-3 rounded-full">Visit Store</span>
+                        </div>
+                        <div class="absolute bottom-8 left-8">
+                            <h3 class="text-3xl font-bold mb-2">CHAK Clothings</h3>
+                            <p class="text-white/60">Premium E-commerce Storefront</p>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Siva Furniture -->
+                <a href="https://siva-furniture.vercel.app/" target="_blank" class="group cursor-pointer reveal">
+                    <div class="relative aspect-video rounded-3xl overflow-hidden mb-8 glass-card border-none bg-cover bg-center" style="background-image: url('siva_furniture.png')">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+                        <div class="absolute inset-0 flex items-center justify-center bg-accent/20 opacity-0 group-hover:opacity-100 transition-all duration-500 backdrop-blur-sm">
+                            <span class="text-white font-bold border-2 border-white px-8 py-3 rounded-full">Visit Site</span>
+                        </div>
+                        <div class="absolute bottom-8 left-8">
+                            <h3 class="text-3xl font-bold mb-2">Siva Furniture</h3>
+                            <p class="text-white/60">Modern Legacy Showroom Website</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Strategic Solution: Placely -->
+    <section id="placely" class="py-32 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-20 gap-6">
+                <div class="reveal">
+                    <div class="text-accent font-bold text-sm uppercase tracking-widest mb-4">Strategic Product Engineering</div>
+                    <h2 class="text-4xl md:text-6xl font-bold mb-4">Placely</h2>
+                    <p class="text-dim text-lg max-w-2xl">Proposed Enterprise Placement Solution for <strong>SECE</strong>. A multi-college ecosystem designed for high-stakes recruitment operations.</p>
+                </div>
+                <a href="https://placely-eight.vercel.app/" target="_blank" class="reveal group flex items-center gap-4 text-white hover:text-accent transition-all">
+                    <span class="font-bold tracking-widest uppercase text-sm">Launch Protocol</span>
+                    <div class="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center group-hover:border-accent group-hover:bg-accent/10 transition-all">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                    </div>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                <div class="lg:col-span-7 reveal">
+                    <div class="relative aspect-[16/10] rounded-3xl overflow-hidden glass-card border-none bg-cover bg-center" style="background-image: url('Placely.png')">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+                    </div>
+                </div>
+                <div class="lg:col-span-5 space-y-8 reveal">
+                    <div class="glass-card p-8">
+                        <h3 class="text-xl font-bold mb-4 text-accent">Multi-Tenant Architecture</h3>
+                        <p class="text-dim text-sm leading-relaxed">
+                            Engineered with a unique "One Product, Multiple Environments" strategy. Each college operates on a separate Supabase project, ensuring total data sovereignty and isolated authentication environments.
+                        </p>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="glass-card p-6">
+                            <h4 class="font-bold mb-2 text-sm uppercase tracking-widest text-white/40">Student Shell</h4>
+                            <p class="text-xs text-dim">Profile completeness, drive eligibility, and real-time ATS timeline tracking.</p>
+                        </div>
+                        <div class="glass-card p-6">
+                            <h4 class="font-bold mb-2 text-sm uppercase tracking-widest text-white/40">Admin Shell</h4>
+                            <p class="text-xs text-dim">Hover-expanded operations, control-first queues, and advanced placement reporting.</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="px-4 py-2 rounded-full bg-white/5 border border-white/10 text-xs font-mono">Next.js</span>
+                        <span class="px-4 py-2 rounded-full bg-white/5 border border-white/10 text-xs font-mono">TypeScript</span>
+                        <span class="px-4 py-2 rounded-full bg-white/5 border border-white/10 text-xs font-mono">Supabase</span>
+                        <span class="px-4 py-2 rounded-full bg-white/5 border border-white/10 text-xs font-mono">PostgreSQL</span>
+                        <span class="px-4 py-2 rounded-full bg-white/5 border border-white/10 text-xs font-mono">Redis (Scalable)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Achievements Section -->
+    <section class="py-32 px-6">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-3xl md:text-5xl font-bold mb-16">Hackathon Dominance</h2>
+            <div class="space-y-12">
+                <div class="reveal">
+                    <div class="text-accent font-bold text-sm uppercase tracking-widest mb-2">2026</div>
+                    <h3 class="text-2xl md:text-4xl font-bold">India Innovates 2026 Finalists</h3>
+                    <p class="text-dim mt-4">Selected among the top innovators nationwide for disruptive digital solutions.</p>
+                </div>
+                <div class="w-px h-16 bg-white/10 mx-auto"></div>
+                <div class="reveal">
+                    <div class="text-accent font-bold text-sm uppercase tracking-widest mb-2">2026</div>
+                    <h3 class="text-2xl md:text-4xl font-bold">Freshathon Winners</h3>
+                    <p class="text-dim mt-4">Ranked #1 in Full Stack Domain for building high-performance scalable applications.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRAJA Flagship Section -->
+    <section id="praja" class="py-32 px-6 relative overflow-hidden bg-white/[0.01]">
+        <div class="absolute inset-0 bg-accent/5 pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col lg:flex-row gap-16 items-center">
+                <div class="flex-1 reveal">
+                    <div class="text-accent font-bold text-sm uppercase tracking-widest mb-4">Our Masterpiece</div>
+                    <h2 class="text-5xl md:text-7xl font-bold mb-8 tracking-tighter">The PRAJA Protocol</h2>
+                    <p class="text-xl text-white/70 mb-8 leading-relaxed">
+                        The "Vox Publica" of modern governance. Conceptualized during the <strong>India Innovates 2026</strong> Hackathon, PRAJA is an AI-driven civic infrastructure protocol designed to bridge the communication gap between citizens and administration.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div class="glass-card p-6">
+                            <h4 class="font-bold text-accent mb-2">GrievanceOS</h4>
+                            <p class="text-sm text-dim leading-relaxed">AI reporting engine that auto-classifies departments and assigns priorities via Web & WhatsApp.</p>
+                        </div>
+                        <div class="glass-card p-6">
+                            <h4 class="font-bold text-accent mb-2">SentinelPulse</h4>
+                            <p class="text-sm text-dim leading-relaxed">Early warning dashboard with real-time sentiment heatmaps, alerting administrators before issues escalate.</p>
+                        </div>
+                    </div>
+                    <div class="mt-12 p-8 rounded-2xl bg-white/[0.02] border border-white/5 reveal">
+                        <h4 class="text-sm font-bold uppercase tracking-widest text-accent mb-6">Hall of Technical Battles</h4>
+                        <div class="space-y-6">
+                            <div>
+                                <h5 class="text-white font-bold mb-2">The Vercel Timeout War</h5>
+                                <p class="text-sm text-dim">WhatsApp voice notes were causing 10s execution timeouts. We optimized the Bhashini pipeline and implemented async redirection to prevent webhook hanging.</p>
+                            </div>
+                            <div>
+                                <h5 class="text-white font-bold mb-2">The UTF-8 BOM Crisis</h5>
+                                <p class="text-sm text-dim">A silent build error in requirements.txt threatened deployment. We tracked it down to a hidden BOM (Byte Order Mark), securing the main release 9 days ago.</p>
+                            </div>
+                            <div>
+                                <h5 class="text-white font-bold mb-2">The Frictionless Demo Hack</h5>
+                                <p class="text-sm text-dim">To ensure zero-latency for India Innovates judges, we implemented an auto-linking Aadhaar system for WhatsApp users, bypassing registration entirely.</p>
+                            </div>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+                <div class="flex-1 glass-card p-8 reveal border-accent/20">
+                    <div class="bg-black/40 p-6 rounded-xl font-mono text-sm border border-accent/30 mb-8">
+                        <div class="text-accent mb-4">// Legacy: Cyberpunk Collective</div>
+                        <div class="text-white/40 mb-2">03/26: India Innovates Genesis</div>
+                        <div class="text-white/40 mb-2">03/26: 300+ Neural Commits Dispatched</div>
+                        <div class="text-green-400 mb-2">> Rebuilding Python Monolith to Edge...</div>
+                        <div class="text-green-400 mb-2">> Integrating Bhashini ASR...</div>
+                        <div class="text-accent mb-2">> Evolution: CYBERLABS Online.</div>
+                        <div class="animate-pulse inline-block w-2 h-4 bg-accent"></div>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="flex justify-between border-b border-white/5 pb-2">
+                            <span class="text-dim italic">Zero-Budget AI Architecture</span>
+                            <span class="text-accent font-bold">$0/mo</span>
+                        </div>
+                        <div class="flex justify-between border-b border-white/5 pb-2">
+                            <span class="text-dim">Neural Engine</span>
+                            <span class="text-accent font-bold">Llama 3.3 + Gemini 2.0</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-dim">Language Support</span>
+                            <span class="text-accent font-bold">Bhashini Multi-Lingual</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Base of Operations -->
+    <section id="operations" class="py-32 px-6">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-4xl md:text-6xl font-bold mb-20 text-center">Base of Operations</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <div class="reveal">
+                    <div class="group relative aspect-video rounded-3xl overflow-hidden glass-card border-none">
+                        <img src="RoboSpace.png" alt="Robo Space" class="w-full h-full object-cover transition-all duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+                        <div class="absolute bottom-8 left-8">
+                            <div class="text-accent font-bold text-xs uppercase tracking-widest mb-2">Hardware Hub</div>
+                            <h3 class="text-3xl font-bold">Robo Space</h3>
+                            <p class="text-white/60 mt-2">The engineering heart where PRAJA's hardware integrations were born.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="reveal">
+                    <div class="group relative aspect-video rounded-3xl overflow-hidden glass-card border-none">
+                        <img src="NTT Data Science.png" alt="NTT Data Science Lab" class="w-full h-full object-cover transition-all duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+                        <div class="absolute bottom-8 left-8">
+                            <div class="text-accent font-bold text-xs uppercase tracking-widest mb-2">AI Research</div>
+                            <h3 class="text-3xl font-bold">NTT Data Science Lab</h3>
+                            <p class="text-white/60 mt-2">Advanced neural network research and data-driven governance strategies.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Methodology Section -->
+    <section id="methodology" class="py-32 px-6 border-y border-white/5 bg-white/[0.01]">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-4xl md:text-6xl font-bold mb-20 text-center">The Cyberlabs Method</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="reveal glass-card p-10">
+                    <div class="text-5xl font-black text-white/5 mb-6">01</div>
+                    <h3 class="text-2xl font-bold mb-4">Neural Discovery</h3>
+                    <p class="text-dim">We don't just take requirements. We audit your infrastructure and identify where AI can actually drive 10x growth, not just buzzwords.</p>
+                </div>
+                <div class="reveal glass-card p-10 border-accent/20">
+                    <div class="text-5xl font-black text-accent/10 mb-6">02</div>
+                    <h3 class="text-2xl font-bold mb-4">Edge Orchestration</h3>
+                    <p class="text-dim">Our engineering focuses on distributed architectures and serverless edge functions to ensure your product scales infinitely without rising costs.</p>
+                </div>
+                <div class="reveal glass-card p-10">
+                    <div class="text-5xl font-black text-white/5 mb-6">03</div>
+                    <h3 class="text-2xl font-bold mb-4">Growth Iteration</h3>
+                    <p class="text-dim">Post-launch, we use data-driven insights and sentiment analysis to iterate. We grow with you, ensuring the product stays ahead of the curve.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Neural Stack: Founding Tech -->
+    <section class="py-32 px-6 bg-white/[0.01]">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-4xl md:text-6xl font-bold mb-20 text-center">The Neural Stack</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div class="reveal glass-card p-8 text-center hover:border-accent/40 transition-all flex flex-col items-center">
+                    <img src="perplexity.png" alt="Perplexity" class="w-12 h-12 mb-6 opacity-80 group-hover:opacity-100 object-contain">
+                    <div class="text-accent mb-2 text-xs font-bold uppercase tracking-widest">Research</div>
+                    <h3 class="text-2xl font-bold mb-2">Perplexity</h3>
+                    <p class="text-xs text-dim">Deep intelligence discovery & market analysis.</p>
+                </div>
+                <div class="reveal glass-card p-8 text-center hover:border-accent/40 transition-all flex flex-col items-center">
+                    <img src="antigravity.jpg" alt="Antigravity" class="w-12 h-12 mb-6 rounded-lg opacity-80 group-hover:opacity-100 object-cover">
+                    <div class="text-accent mb-2 text-xs font-bold uppercase tracking-widest">Build</div>
+                    <h3 class="text-2xl font-bold mb-2">Antigravity</h3>
+                    <p class="text-xs text-dim">Core system architecture & VS Code orchestration.</p>
+                </div>
+                <div class="reveal glass-card p-8 text-center hover:border-accent/40 transition-all flex flex-col items-center">
+                    <img src="gemini.jpg" alt="Gemini" class="w-12 h-12 mb-6 rounded-lg opacity-80 group-hover:opacity-100 object-cover">
+                    <div class="text-accent mb-2 text-xs font-bold uppercase tracking-widest">Design</div>
+                    <h3 class="text-2xl font-bold mb-2">Gemini</h3>
+                    <p class="text-xs text-dim">Visual identity & premium design generation.</p>
+                </div>
+                <div class="reveal glass-card p-8 text-center hover:border-accent/40 transition-all flex flex-col items-center">
+                    <img src="claude.jpg" alt="Claude" class="w-12 h-12 mb-6 rounded-lg opacity-80 group-hover:opacity-100 object-cover">
+                    <div class="text-accent mb-2 text-xs font-bold uppercase tracking-widest">Logic</div>
+                    <h3 class="text-2xl font-bold mb-2">Claude</h3>
+                    <p class="text-xs text-dim">Elite code generation & logic refactoring.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Global Vision Section -->
+    <section id="vision" class="py-32 px-6 relative overflow-hidden">
+        <div class="absolute inset-0 bg-accent/5 pointer-events-none"></div>
+        <div class="max-w-4xl mx-auto text-center reveal">
+            <div class="text-accent font-bold text-sm uppercase tracking-widest mb-6">Strategic Vision</div>
+            <h2 class="text-5xl md:text-8xl font-bold mb-10 tracking-tighter">Global Horizons</h2>
+            <p class="text-xl md:text-2xl text-white/70 leading-relaxed mb-12">
+                Cyberlabs is scaling beyond borders. Our mission is to deliver high-performance digital products to the international market, leveraging AI to bridge timezones, cultures, and technological gaps.
+            </p>
+            <div class="flex flex-wrap justify-center gap-12 text-sm font-bold uppercase tracking-widest opacity-40">
+                <span>San Francisco</span>
+                <span>London</span>
+                <span>Dubai</span>
+                <span>Singapore</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="team" class="py-32 px-6 bg-white/[0.01]">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-4xl md:text-6xl font-bold mb-20">The Founding Engine</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="glass-card p-8 reveal">
+                    <h3 class="text-2xl font-bold mb-2">Pavithran</h3>
+                    <p class="text-accent font-semibold text-sm uppercase mb-4">Frontend & Backend</p>
+                    <p class="text-dim text-sm">The technical architect driving core infrastructure and seamless user experiences.</p>
+                </div>
+                <div class="glass-card p-8 reveal">
+                    <h3 class="text-2xl font-bold mb-2">Sachin Siddharth</h3>
+                    <p class="text-accent font-semibold text-sm uppercase mb-4">Design & Marketing</p>
+                    <p class="text-dim text-sm">Shaping the visual identity and market positioning of every digital product.</p>
+                </div>
+                <div class="glass-card p-8 reveal">
+                    <h3 class="text-2xl font-bold mb-2">Samyukta</h3>
+                    <p class="text-accent font-semibold text-sm uppercase mb-4">Backend & R&D</p>
+                    <p class="text-dim text-sm">Focusing on robust server architecture and researching emerging technologies.</p>
+                </div>
+                <div class="glass-card p-8 reveal">
+                    <h3 class="text-2xl font-bold mb-2">Sanjana</h3>
+                    <p class="text-accent font-semibold text-sm uppercase mb-4">Frontend & R&D</p>
+                    <p class="text-dim text-sm">Pushing UI boundaries and innovating through continuous research.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer / Contact -->
+    <footer id="contact" class="py-32 px-6 border-t border-white/5">
+        <div class="max-w-7xl mx-auto text-center">
+            <h2 class="text-4xl md:text-8xl font-bold tracking-tighter mb-12">
+                Have a project?<br>
+                <a href="mailto:founder@cyberlabs.systems" class="gradient-text underline decoration-white/20">Let's talk.</a>
+            </h2>
+            <div class="flex flex-col md:flex-row justify-between items-center gap-8 mt-20 pt-10 border-t border-white/5 text-dim text-sm">
+                <div class="flex items-center gap-4">
+                    <img src="logo.jpg" alt="Cyberlabs" class="h-6 w-6 rounded">
+                    <span>© 2026 Cyberlabs. Systems. All rights reserved.</span>
+                </div>
+                <div class="flex gap-8">
+                    <a href="mailto:founder@cyberlabs.systems" class="hover:text-white transition-all">Email</a>
+                    <a href="#" class="hover:text-white transition-all">LinkedIn</a>
+                    <a href="#" class="hover:text-white transition-all">Twitter</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lenis for Smooth Scrolling
+        const lenis = new Lenis();
+        function raf(time) {
+            lenis.raf(time);
+            requestAnimationFrame(raf);
+        }
+        requestAnimationFrame(raf);
+
+        // GSAP Animations
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Hero Animation
+        gsap.from('.reveal-hero > *', {
+            y: 40,
+            opacity: 0,
+            duration: 1.2,
+            stagger: 0.2,
+            ease: "power4.out",
+            delay: 0.5
+        });
+
+        // Generic Section Reveal
+        const reveals = gsap.utils.toArray('.reveal');
+        reveals.forEach(el => {
+            gsap.from(el, {
+                scrollTrigger: {
+                    trigger: el,
+                    start: "top 85%",
+                    toggleActions: "play none none none"
+                },
+                y: 30,
+                opacity: 0,
+                duration: 1,
+                ease: "power3.out"
+            });
+        });
+
+        // Counter Animation
+        function animateCounter(id, target) {
+            const el = document.getElementById(id);
+            const obj = { value: 0 };
+            gsap.to(obj, {
+                scrollTrigger: {
+                    trigger: el,
+                    start: "top 90%"
+                },
+                value: target,
+                duration: 2,
+                snap: { value: 1 },
+                ease: "power2.out",
+                onUpdate: () => {
+                    el.innerText = obj.value.toLocaleString();
+                }
+            });
+        }
+
+        animateCounter('revenue-counter', 25000);
+        animateCounter('goal-counter', 100000);
+        animateCounter('commit-counter', 300);
+
+        // Parallax for Cards
+        const cards = gsap.utils.toArray('.glass-card');
+        cards.forEach(card => {
+            gsap.to(card, {
+                scrollTrigger: {
+                    trigger: card,
+                    scrub: 1
+                },
+                y: (i, t) => -20
+            });
+        });
+
+    </script>
+</body>
+</html>
